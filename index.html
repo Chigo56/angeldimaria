@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Made with love and passion </title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+/* VIDEO BACKGROUND STYLES */
+.bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2; /* Pushes the video completely to the back */
+}
+
+/* Video overlay keeps your original moving gradient but blends it nicely over the video */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark overlay gradient ensures your text is beautifully readable over the video frames */
+    background: linear-gradient(-45deg, rgba(26,6,45,0.65), rgba(74,14,78,0.65), rgba(123,30,94,0.65), rgba(255,77,109,0.5));
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+    z-index: -1; /* Sits directly on top of the video, but behind text content */
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    z-index: 1000;
+}
+
+nav a {
+    color: #ff9bb3;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+    text-shadow: 0 0 10px #ff4d6d;
+}
+
+/* MUSIC BUTTON */
+.music-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 15px;
+    z-index: 1001; /* This ensures the button is clickable and not covered */
+    cursor: pointer;
+    background: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    font-weight: bold;
+}
+
+/* CONTENT */
+.container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    margin-top: 120px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 15px rgba(255,77,109,0.5);
+}
+
+p {
+    max-width: 600px;
+    margin: 20px auto;
+    line-height: 1.6;
+}
+
+.quote {
+    color: #ffc2d1;
+    font-style: italic;
+}
+
+/* CAT GIF */
+.cat img {
+    width: 120px;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+.footer-note {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    color: #ff9bb3;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed; /* Floats neatly relative to the screen layer */
+    bottom: -10vh;
+    color: #ff4d6d;
+    z-index: 0;
+    animation: float 5s linear infinite;
+    pointer-events: none; /* Prevents clicks on hearts from messing with links/buttons */
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO LAYER -->
+<video autoplay muted loop playsinline class="bg-video">
+    <source src="WSCJ1307.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<!-- BLENDING/FALLBACK OVERLAY LAYER -->
+<div class="video-overlay"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="atp.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵 Play Music</button>
+
+<!-- NAV -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+</nav>
+
+<div class="container">
+    <h1>Welcome, Angel ❤️</h1>
+
+    <p>
+        "Hey! No specific reason for this text other than wanting to tell you that you’re an amazing person.
+        Thanks for being you and for always making the world a bit brighter for everyone around you."
+    </p>
+
+    <!-- TYPING TEXT -->
+    <p id="typing"></p>
+
+    <p class="quote">
+        "Hope you enjoy this, I made it with love" 🌸
+    </p>
+
+    <!-- REAL CAT GIF -->
+    <div class="cat">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHRyNzF2dTdvaGJ1ZWMyMGcweWdrdnNrZzV4NDd2M3A5NDJ5dXZqbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/93mS3A87wfmOySC29W/giphy.gif" alt="scubba cat">
+    </div>
+</div>
+
+<div class="footer-note">
+    All In a heartbeat, 💖
+</div>
+
+<script>
+
+/* PAGE FADE IN */
+window.onload = () => {
+    document.body.classList.add("loaded");
+};
+
+/* FADE OUT ON NAV CLICK */
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const href = this.getAttribute("href");
+        document.body.style.opacity = 0;
+        setTimeout(() => {
+            window.location.href = href;
+        }, 500);
+    });
+});
+
+/* MUSIC */
+const music = document.getElementById("bgMusic");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+/* TYPING EFFECT */
+const text = "Through every up and down, ... Remember your loved, admired and beautiful  ❤️";
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 40);
+    }
+}
+typeEffect();
+
+/* HEARTS */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 15 + 15 + "px"; 
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
+
+```
